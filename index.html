@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>জয়ার জন্য — সাঈদের ভালোবাসার বাগান</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Baloo+Da+2:wght@400;500;600;700;800&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #faf6ef;
+  --ivory: #f5ede0;
+  --parchment: #ede0c8;
+  --forest: #1a3a2a;
+  --moss: #2d5a3d;
+  --sage: #4a7c59;
+  --gold: #c8973a;
+  --amber: #e8a830;
+  --rust: #c2622a;
+  --blush: #e8b4a0;
+  --ink: #1a1208;
+  --faded: rgba(26,18,8,0.45);
+  --border: rgba(200,151,58,0.25);
+  --card-bg: rgba(250,246,239,0.92);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Baloo Da 2', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+  min-height: 100vh;
+}
+
+/* Grain texture overlay */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:500;
+  opacity:0.6;
+}
+
+/* Custom Cursor */
+#cur{position:fixed;width:14px;height:14px;border:2px solid var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;}
+#cur2{position:fixed;width:5px;height:5px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:left .08s,top .08s;}
+#cur.big{width:40px;height:40px;background:rgba(200,151,58,0.08);}
+
+/* Floating botanicals */
+#botanicals{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.leaf{position:absolute;opacity:0;font-size:18px;animation:leafDrift linear infinite;}
+@keyframes leafDrift{
+  0%{opacity:0;transform:translateY(0) rotate(0deg);}
+  5%{opacity:.5;}
+  95%{opacity:.2;}
+  100%{opacity:0;transform:translateY(-100vh) rotate(360deg);}
+}
+
+/* NAV */
+nav {
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:1rem 2.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(250,246,239,0.85);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo {
+  font-family:'Playfair Display',serif;
+  font-size:1.25rem;
+  font-weight:700;
+  font-style:italic;
+  color:var(--forest);
+  text-decoration:none;
+  letter-spacing:0.02em;
+}
+.nav-logo em{color:var(--gold);font-style:normal;}
+.nav-links{display:flex;gap:2rem;align-items:center;}
+.nav-a{font-size:.82rem;color:var(--faded);text-decoration:none;letter-spacing:.08em;font-weight:500;cursor:none;transition:color .2s;}
+.nav-a:hover{color:var(--moss);}
+.nav-btn{
+  padding:.45rem 1.3rem;
+  background:var(--forest);
+  color:var(--cream);
+  border-radius:30px;
+  font-family:'Baloo Da 2',sans-serif;
+  font-size:.82rem;font-weight:600;
+  text-decoration:none;cursor:none;
+  transition:all .25s;
+  letter-spacing:.04em;
+}
+.nav-btn:hover{background:var(--moss);transform:translateY(-1px);box-shadow:0 4px 20px rgba(26,58,42,0.3);}
+
+/* SCROLL PROGRESS */
+#spbar{position:fixed;top:0;left:0;height:2.5px;background:linear-gradient(to right,var(--rust),var(--gold),var(--amber));z-index:300;width:0;box-shadow:0 0 8px var(--gold);transition:width .1s;}
+
+/* HERO */
+#hero {
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;
+  padding:6rem 2rem 4rem;
+  position:relative;
+  overflow:hidden;
+  z-index:1;
+}
+
+.hero-deco-line {
+  width:1px;height:80px;
+  background:linear-gradient(to bottom,transparent,var(--gold),transparent);
+  margin:0 auto 2rem;
+  opacity:0;animation:fadeUp 1s .2s forwards;
+}
+
+.hero-kicker {
+  font-family:'Kalam',cursive;
+  font-size:1rem;color:var(--rust);
+  letter-spacing:.08em;
+  margin-bottom:1.2rem;
+  opacity:0;animation:fadeUp 1s .4s forwards;
+}
+
+.hero-h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3.2rem,9vw,8rem);
+  font-weight:900;
+  line-height:1.0;
+  color:var(--forest);
+  opacity:0;animation:fadeUp 1s .55s forwards;
+  margin-bottom:.6rem;
+  letter-spacing:-.02em;
+}
+.hero-h1 em{color:var(--gold);font-style:italic;}
+
+.hero-h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.2rem,3vw,2.2rem);
+  font-weight:400;
+  font-style:italic;
+  color:var(--sage);
+  opacity:0;animation:fadeUp 1s .7s forwards;
+  margin-bottom:2rem;
+}
+
+.hero-desc{
+  max-width:520px;
+  font-size:1rem;
+  line-height:1.9;
+  color:var(--faded);
+  opacity:0;animation:fadeUp 1s .85s forwards;
+  margin-bottom:2.5rem;
+}
+
+.hero-btns{
+  display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;
+  opacity:0;animation:fadeUp 1s 1s forwards;
+}
+.btn-gold{
+  padding:.85rem 2.2rem;
+  background:linear-gradient(135deg,var(--rust),var(--gold));
+  border:none;border-radius:4px;
+  color:white;font-family:'Baloo Da 2',sans-serif;
+  font-size:1rem;font-weight:700;cursor:none;
+  transition:all .3s;text-decoration:none;
+  box-shadow:0 4px 24px rgba(200,151,58,0.35);
+  letter-spacing:.04em;
+}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(200,151,58,0.5);}
+.btn-outline{
+  padding:.85rem 2.2rem;
+  background:transparent;
+  border:1.5px solid var(--forest);
+  border-radius:4px;
+  color:var(--forest);font-family:'Baloo Da 2',sans-serif;
+  font-size:1rem;font-weight:600;cursor:none;
+  transition:all .3s;text-decoration:none;
+  letter-spacing:.04em;
+}
+.btn-outline:hover{background:var(--forest);color:var(--cream);}
+
+.hero-scroll{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  font-family:'Kalam',cursive;font-size:.8rem;color:var(--faded);
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  opacity:0;animation:fadeUp 1s 1.3s forwards;
+}
+.scroll-stem{width:1px;height:44px;background:linear-gradient(to bottom,var(--gold),transparent);animation:stemPulse 2s ease-in-out infinite;}
+@keyframes stemPulse{0%,100%{opacity:.3;transform:scaleY(.8)}50%{opacity:1;transform:scaleY(1)}}
+
+/* big decorative circle behind hero text */
+.hero-orb {
+  position:absolute;
+  width:600px;height:600px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(200,151,58,.08) 0%,transparent 70%);
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+.hero-ring {
+  position:absolute;
+  width:460px;height:460px;
+  border-radius:50%;
+  border:1px solid rgba(200,151,58,.12);
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  animation:ringRotate 30s linear infinite;
+}
+@keyframes ringRotate{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* DIVIDER */
+.divider{
+  display:flex;align-items:center;gap:1.5rem;
+  padding:0 2rem;max-width:900px;margin:0 auto;
+}
+.divider-line{flex:1;height:1px;background:linear-gradient(to right,transparent,var(--border),transparent);}
+.divider-mark{font-size:1.2rem;color:var(--gold);opacity:.6;}
+
+/* STATS */
+#stats{
+  padding:3.5rem 2rem;
+  display:flex;justify-content:center;gap:5rem;
+  flex-wrap:wrap;
+  background:var(--ivory);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  position:relative;z-index:1;
+}
+.stat{text-align:center;}
+.stat-n{
+  font-family:'Playfair Display',serif;
+  font-size:2.8rem;font-weight:900;
+  color:var(--forest);
+  line-height:1;
+}
+.stat-n span{color:var(--gold);}
+.stat-l{font-size:.75rem;color:var(--faded);letter-spacing:.12em;margin-top:.3rem;font-weight:500;}
+
+/* PUZZLE SECTION */
+#puzzles{
+  max-width:1380px;margin:0 auto;
+  padding:5rem 2rem;
+  position:relative;z-index:1;
+}
+
+.sec-eyebrow{
+  font-family:'Kalam',cursive;
+  font-size:.95rem;color:var(--rust);
+  margin-bottom:.6rem;text-align:center;
+}
+.sec-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,5vw,3.5rem);
+  font-weight:900;color:var(--forest);
+  text-align:center;margin-bottom:.8rem;
+  line-height:1.15;
+}
+.sec-desc{
+  text-align:center;color:var(--faded);
+  font-size:1rem;line-height:1.85;
+  max-width:520px;margin:0 auto 2.5rem;
+}
+
+/* Progress */
+.prog-wrap{
+  display:flex;align-items:center;justify-content:center;
+  gap:1rem;margin-bottom:3rem;
+}
+.prog-track{
+  width:240px;height:6px;
+  background:var(--parchment);
+  border-radius:3px;overflow:hidden;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.08);
+}
+.prog-fill{
+  height:100%;
+  background:linear-gradient(to right,var(--rust),var(--amber));
+  border-radius:3px;width:0%;
+  transition:width .6s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 0 8px var(--amber);
+}
+.prog-label{font-family:'Kalam',cursive;font-size:.9rem;color:var(--faded);}
+
+/* Puzzle grid */
+.pgrid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:1.3rem;
+}
+
+.pcard{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:1.6rem 1.4rem;
+  cursor:none;
+  transition:all .3s;
+  position:relative;
+  overflow:hidden;
+}
+.pcard::after{
+  content:'';
+  position:absolute;
+  bottom:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(to right,var(--rust),var(--amber));
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .3s;
+}
+.pcard:hover{
+  box-shadow:0 8px 40px rgba(26,58,42,.1);
+  transform:translateY(-4px);
+  border-color:rgba(200,151,58,.45);
+}
+.pcard:hover::after{transform:scaleX(1);}
+.pcard.done{
+  background:linear-gradient(135deg,rgba(74,124,89,.06),rgba(200,151,58,.04));
+  border-color:rgba(74,124,89,.3);
+}
+.pcard.done::before{
+  content:'✓';
+  position:absolute;top:.9rem;right:.9rem;
+  width:22px;height:22px;
+  background:var(--sage);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.65rem;color:white;font-weight:800;
+}
+.pcard.locked{opacity:.35;pointer-events:none;}
+
+.pnum{
+  font-family:'Kalam',cursive;
+  font-size:.7rem;color:var(--gold);
+  margin-bottom:.5rem;letter-spacing:.1em;
+}
+.picon{font-size:1.7rem;display:block;margin-bottom:.5rem;}
+.pname{
+  font-family:'Playfair Display',serif;
+  font-size:1rem;font-weight:700;color:var(--forest);
+  margin-bottom:.3rem;
+}
+.ptype{font-size:.75rem;color:var(--faded);font-weight:500;}
+
+/* MODAL */
+#gmodal{
+  display:none;position:fixed;inset:0;z-index:1000;
+  background:rgba(26,18,8,.75);
+  backdrop-filter:blur(20px);
+  align-items:center;justify-content:center;
+  padding:1.5rem;overflow-y:auto;
+}
+#gmodal.on{display:flex;}
+.minner{
+  background:var(--cream);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:2.5rem;
+  max-width:580px;width:100%;
+  position:relative;
+  box-shadow:0 40px 100px rgba(26,18,8,.25);
+  margin:auto;
+}
+.mclose{
+  position:absolute;top:1.1rem;right:1.1rem;
+  background:var(--parchment);border:none;
+  width:32px;height:32px;border-radius:50%;
+  color:var(--faded);font-size:1rem;cursor:none;
+  transition:all .2s;display:flex;align-items:center;justify-content:center;
+}
+.mclose:hover{background:var(--forest);color:white;}
+.mtitle{
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem;font-weight:900;color:var(--forest);
+  margin-bottom:.4rem;font-style:italic;
+}
+.msub{color:var(--faded);font-size:.88rem;margin-bottom:1.5rem;line-height:1.7;}
+
+/* Game components */
+.ginput{
+  width:100%;padding:.75rem 1rem;
+  background:var(--ivory);
+  border:1.5px solid var(--border);
+  border-radius:6px;color:var(--ink);
+  font-family:'Baloo Da 2',sans-serif;
+  font-size:1rem;outline:none;margin-bottom:.8rem;
+  transition:border-color .2s;
+}
+.ginput:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,151,58,.1);}
+
+.gbtn{
+  padding:.7rem 1.8rem;
+  background:var(--forest);
+  border:none;border-radius:6px;
+  color:white;font-family:'Baloo Da 2',sans-serif;
+  font-size:.95rem;font-weight:700;cursor:none;
+  transition:all .25s;letter-spacing:.03em;
+}
+.gbtn:hover{background:var(--moss);transform:translateY(-2px);box-shadow:0 5px 18px rgba(26,58,42,.3);}
+.gbtn:disabled{opacity:.4;transform:none;}
+.gbtn-alt{background:var(--parchment);color:var(--forest);border:1.5px solid var(--border);}
+.gbtn-alt:hover{background:var(--forest);color:white;}
+
+.gfeed{
+  padding:.8rem 1rem;border-radius:8px;
+  font-size:.9rem;margin-top:.9rem;
+  display:none;font-weight:500;line-height:1.65;
+}
+.gfeed.ok{background:rgba(74,124,89,.1);border:1px solid rgba(74,124,89,.3);color:var(--moss);display:block;}
+.gfeed.bad{background:rgba(194,98,42,.08);border:1px solid rgba(194,98,42,.25);color:var(--rust);display:block;}
+.gfeed.tip{background:rgba(200,151,58,.08);border:1px solid rgba(200,151,58,.25);color:var(--gold);display:block;}
+
+/* Riddle style */
+.riddle-box{
+  background:var(--ivory);
+  border-left:3px solid var(--gold);
+  padding:1rem 1.3rem;
+  border-radius:0 8px 8px 0;
+  font-size:1.05rem;line-height:1.8;
+  margin-bottom:1.2rem;
+  font-style:italic;
+  color:var(--ink);
+}
+
+/* Scramble big letter display */
+.scramble-display{
+  display:flex;gap:.4rem;justify-content:center;
+  flex-wrap:wrap;margin-bottom:1.2rem;
+}
+.sletter{
+  width:44px;height:52px;
+  background:var(--parchment);
+  border:1.5px solid var(--border);
+  border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;
+  font-size:1.4rem;font-weight:700;color:var(--forest);
+  box-shadow:0 2px 8px rgba(0,0,0,.06);
+}
+
+/* Match grid */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;}
+.mcard{
+  padding:.75rem .9rem;
+  background:var(--ivory);border:1.5px solid var(--border);
+  border-radius:8px;cursor:none;transition:all .2s;
+  font-size:.88rem;text-align:center;
+  min-height:54px;display:flex;align-items:center;justify-content:center;
+  font-weight:600;color:var(--forest);
+  font-family:'Baloo Da 2',sans-serif;
+}
+.mcard:hover{border-color:var(--gold);background:rgba(200,151,58,.06);}
+.mcard.sel{border-color:var(--amber);background:rgba(232,168,48,.12);color:var(--rust);}
+.mcard.hit{border-color:var(--sage);background:rgba(74,124,89,.08);color:var(--moss);pointer-events:none;}
+.mcard.miss{border-color:var(--rust);background:rgba(194,98,42,.08);animation:shk .4s ease;}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* Fill options */
+.fopts{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.8rem;}
+.fopt{
+  padding:.45rem 1.1rem;
+  background:var(--ivory);border:1.5px solid var(--border);
+  border-radius:20px;color:var(--ink);
+  font-family:'Baloo Da 2',sans-serif;font-size:.88rem;
+  cursor:none;transition:all .2s;font-weight:500;
+}
+.fopt:hover{border-color:var(--gold);background:rgba(200,151,58,.06);}
+.fopt.win{border-color:var(--sage);background:rgba(74,124,89,.1);color:var(--moss);}
+.fopt.lose{border-color:var(--rust);background:rgba(194,98,42,.08);color:var(--rust);}
+
+/* Word search */
+.wgrid{display:grid;gap:2px;margin:0 auto .8rem;width:fit-content;}
+.wcell{
+  width:32px;height:32px;
+  background:var(--ivory);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.78rem;font-weight:700;border-radius:4px;cursor:none;
+  transition:all .15s;user-select:none;
+  font-family:'Baloo Da 2',sans-serif;color:var(--forest);
+}
+.wcell:hover{background:rgba(200,151,58,.12);border-color:var(--gold);}
+.wcell.sel{background:rgba(200,151,58,.2);border-color:var(--amber);color:var(--rust);}
+.wcell.fnd{background:rgba(74,124,89,.15);border-color:var(--sage);color:var(--moss);}
+
+.wtags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.8rem;}
+.wtag{
+  padding:.25rem .7rem;background:var(--parchment);
+  border:1px solid var(--border);border-radius:16px;
+  font-size:.75rem;color:var(--faded);font-weight:500;
+}
+.wtag.fnd{background:rgba(74,124,89,.1);border-color:var(--sage);color:var(--moss);text-decoration:line-through;}
+
+/* True/False */
+.tf-q{
+  font-size:1.05rem;line-height:1.8;
+  background:var(--ivory);border-radius:8px;
+  padding:1rem 1.2rem;margin-bottom:1rem;
+  font-weight:500;color:var(--forest);
+  border-left:3px solid var(--amber);
+}
+
+/* Emoji */
+.emoji-q{
+  font-size:2.4rem;letter-spacing:.4em;
+  text-align:center;padding:1.2rem;
+  background:var(--ivory);border-radius:8px;
+  border:1px solid var(--border);margin-bottom:1rem;
+  line-height:1.4;
+}
+
+/* Number wheel for number puzzle */
+.numpad{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;margin:1rem 0;}
+.numkey{
+  padding:.6rem;background:var(--ivory);
+  border:1.5px solid var(--border);border-radius:6px;
+  text-align:center;font-size:1.2rem;font-weight:700;
+  cursor:none;transition:all .15s;color:var(--forest);
+  font-family:'Playfair Display',serif;
+}
+.numkey:hover{background:var(--parchment);border-color:var(--gold);}
+.numkey.go{background:var(--forest);color:white;grid-column:span 2;}
+.numkey.clr{background:rgba(194,98,42,.1);color:var(--rust);border-color:rgba(194,98,42,.25);}
+.ndisplay{
+  background:var(--forest);color:var(--amber);
+  border-radius:8px;padding:.8rem 1.2rem;
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;text-align:center;letter-spacing:.1em;margin-bottom:.5rem;
+  min-height:52px;
+}
+
+/* Poem line puzzle */
+.poem-lines{margin:1rem 0;}
+.poem-line-wrap{
+  display:flex;align-items:center;gap:.5rem;margin-bottom:.6rem;
+}
+.line-num{
+  width:24px;font-size:.75rem;color:var(--gold);
+  font-family:'Kalam',cursive;flex-shrink:0;
+}
+.poem-card{
+  flex:1;padding:.6rem 1rem;
+  background:var(--ivory);border:1.5px solid var(--border);
+  border-radius:6px;font-size:.88rem;cursor:none;transition:all .2s;
+  color:var(--forest);font-weight:500;font-family:'Baloo Da 2',sans-serif;
+}
+.poem-card:hover{border-color:var(--gold);background:rgba(200,151,58,.06);}
+.poem-card.placed{border-color:var(--sage);background:rgba(74,124,89,.06);color:var(--moss);cursor:default;}
+.poem-card.wrong-place{border-color:var(--rust);background:rgba(194,98,42,.06);}
+.poem-drop{
+  flex:1;min-height:40px;padding:.5rem 1rem;
+  border:1.5px dashed var(--border);border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;color:var(--faded);
+  background:rgba(250,246,239,.5);
+}
+
+/* THESIS */
+#thesis{
+  padding:5rem 2rem;
+  max-width:820px;margin:0 auto;
+  text-align:center;
+  position:relative;z-index:1;
+}
+.thesis-card{
+  background:var(--ivory);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:4rem 3rem;
+  position:relative;
+  overflow:hidden;
+}
+.thesis-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;height:4px;
+  background:linear-gradient(to right,var(--rust),var(--amber),var(--gold));
+}
+.thesis-flower{font-size:3.5rem;margin-bottom:1.5rem;display:block;animation:sway 3s ease-in-out infinite;}
+@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.thesis-h{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.7rem,4vw,2.8rem);
+  font-weight:900;font-style:italic;
+  color:var(--forest);margin-bottom:1.5rem;
+  line-height:1.25;
+}
+.thesis-p{
+  color:rgba(26,18,8,.65);font-size:1rem;
+  line-height:2;text-align:left;margin-bottom:1.1rem;
+}
+.thesis-p strong{color:var(--rust);}
+.thesis-sep{
+  height:1px;
+  background:linear-gradient(to right,transparent,var(--border),transparent);
+  margin:2rem 0;
+}
+.thesis-sign{
+  font-family:'Kalam',cursive;
+  font-size:1.3rem;color:var(--gold);font-style:italic;
+  margin-top:1.5rem;
+}
+
+.lock-card{
+  background:var(--ivory);border:1px solid var(--border);border-radius:12px;
+  padding:4rem 3rem;text-align:center;
+}
+.lock-ico{font-size:2.8rem;opacity:.3;margin-bottom:1rem;}
+.lock-h{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--faded);margin-bottom:.7rem;}
+.lock-d{font-size:.9rem;color:rgba(26,18,8,.3);line-height:1.8;}
+.lock-prog{font-family:'Kalam',cursive;font-size:.9rem;color:var(--gold);margin-top:.8rem;opacity:.7;}
+
+/* FOOTER */
+footer{
+  background:var(--forest);color:var(--cream);
+  padding:3rem 2rem;text-align:center;
+  position:relative;z-index:1;
+}
+.flogo{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;font-style:italic;color:var(--amber);margin-bottom:.5rem;}
+.fsub{font-size:.82rem;opacity:.45;letter-spacing:.1em;margin-bottom:1rem;}
+.fcopy{font-size:.72rem;opacity:.25;}
+
+/* Confetti */
+.cpiece{position:fixed;width:7px;height:7px;border-radius:2px;pointer-events:none;z-index:2000;animation:cfall 3s ease forwards;}
+@keyframes cfall{0%{opacity:1;transform:translateY(-10px) rotate(0)}100%{opacity:0;transform:translateY(100vh) rotate(720deg)}}
+
+/* Reveal */
+.rev{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;}
+.rev.vis{opacity:1;transform:translateY(0);}
+
+@media(max-width:640px){
+  nav{padding:.8rem 1rem;}
+  .nav-links{gap:1rem;}
+  .hero-h1{font-size:3rem;}
+  .pgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));}
+  .minner{padding:1.5rem;}
+  .thesis-card,.lock-card{padding:2.5rem 1.5rem;}
+  #stats{gap:2rem;}
+}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="cur2"></div>
+<div id="botanicals"></div>
+<div id="spbar"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#"><em>সাঈদ</em> ও জয়া</a>
+  <div class="nav-links">
+    <a class="nav-a" href="#puzzles">পাজল</a>
+    <a class="nav-a" href="#thesis">থিসিস</a>
+    <a class="nav-btn" href="#puzzles">শুরু →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-orb"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-deco-line"></div>
+  <div class="hero-kicker">🌿 সাঈদের পক্ষ থেকে জয়ার জন্য</div>
+  <h1 class="hero-h1">ভালোবাসার<br><em>বাগান</em></h1>
+  <h2 class="hero-h2">— ৩০টি পাজলের গল্প —</h2>
+  <p class="hero-desc">প্রিয় জয়া, এই বাগানে ৩০টি ধাঁধা লুকিয়ে আছে। সব খুঁজে পেলে জানতে পারবে কেন সাঈদ তোমাকে এত ভালোবাসে 🌼</p>
+  <div class="hero-btns">
+    <a class="btn-gold" href="#puzzles">পাজল শুরু করো</a>
+    <a class="btn-outline" href="#thesis">থিসিস দেখো</a>
+  </div>
+  <div class="hero-scroll">স্ক্রোল করো<div class="scroll-stem"></div></div>
+</section>
+
+<!-- STATS -->
+<div id="stats">
+  <div class="stat rev"><div class="stat-n">৩<span>০</span></div><div class="stat-l">পাজল মোট</div></div>
+  <div class="stat rev"><div class="stat-n" id="sc">০</div><div class="stat-l">সম্পন্ন</div></div>
+  <div class="stat rev"><div class="stat-n">১</div><div class="stat-l">প্রেমের থিসিস</div></div>
+  <div class="stat rev"><div class="stat-n">∞</div><div class="stat-l">ভালোবাসা</div></div>
+</div>
+
+<!-- PUZZLES -->
+<section id="puzzles">
+  <div class="sec-eyebrow rev">🧩 সব পাজল</div>
+  <h2 class="sec-title rev">৩০টি বাংলা ধাঁধা</h2>
+  <p class="sec-desc rev">একটির পর একটি সমাধান করো। সব শেষ হলে থিসিস খুলবে।</p>
+  <div class="prog-wrap">
+    <span class="prog-label" id="ptxt">০/৩০ হয়েছে</span>
+    <div class="prog-track"><div class="prog-fill" id="pfill"></div></div>
+    <span>🌿</span>
+  </div>
+  <div class="pgrid" id="pgrid"></div>
+</section>
+
+<!-- THESIS -->
+<section id="thesis">
+  <div id="tlocked">
+    <div class="lock-card rev">
+      <div class="lock-ico">🔐</div>
+      <div class="lock-h">থিসিস এখনো লক</div>
+      <div class="lock-d">৩০টি পাজল শেষ করলে আনলক হবে</div>
+      <div class="lock-prog" id="lptxt">অগ্রগতি: ০/৩০</div>
+    </div>
+  </div>
+  <div id="tcontent" style="display:none;">
+    <div class="thesis-card rev">
+      <span class="thesis-flower">🌸</span>
+      <h2 class="thesis-h">কেন সাঈদ জয়াকে ভালোবাসে</h2>
+      <p class="thesis-p">প্রিয় জয়া,</p>
+      <p class="thesis-p">তুমি ৩০টি পাজল পার করে এসেছ — ঠিক যেমনি করে তুমি সাঈদের জীবনের প্রতিটি জটিল মুহূর্তকে সহজ করে দাও।</p>
+      <p class="thesis-p">সাঈদ তোমাকে ভালোবাসে কারণ তোমার হাসিটা সৎ — কোনো মিথ্যে নেই এই হাসিতে। যখন তুমি হাসো, পুরো ঘরটা একটু উজ্জ্বল হয়ে যায়। <strong>সেই হাসি সাঈদের সবচেয়ে প্রিয় দৃশ্য।</strong></p>
+      <p class="thesis-p">সাঈদ তোমাকে ভালোবাসে কারণ তোমার সাথে থাকলে "নিরাপদ" অনুভব হয় — সেই নিরাপত্তা যা কোনো ঘর বা দেওয়াল দেয় না, শুধু একজন মানুষ দিতে পারে।</p>
+      <p class="thesis-p">সাঈদ তোমাকে ভালোবাসে কারণ তুমি তার চিন্তাগুলো বোঝো — কখনো কখনো কথা বলার আগেই। সেই নীরব বোঝাপড়া পৃথিবীর সবচেয়ে দুর্লভ জিনিসগুলোর একটি।</p>
+      <p class="thesis-p">সাঈদ তোমাকে ভালোবাসে কারণ তুমি <strong>বাস্তবের সেরা সংস্করণ</strong> — স্বপ্নের চেয়েও ভালো।</p>
+      <p class="thesis-p">এবং সবচেয়ে বড় কারণ? তুমি জয়া। শুধু তুমি। এর বাইরে আর কোনো যুক্তির দরকার নেই।</p>
+      <div class="thesis-sep"></div>
+      <p class="thesis-p" style="text-align:center;font-style:italic;opacity:.6;">"তোমাকে ছাড়া দিনগুলো অসম্পূর্ণ — ঠিক যেমন পাজল থেকে একটা টুকরো হারিয়ে গেলে।"</p>
+      <div class="thesis-sign">— চিরকালের তোমার, সাঈদ 🌿</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="flogo">সাঈদ ❤ জয়া</div>
+  <div class="fsub">ভালোবাসা কোনো প্রশ্ন করে না — শুধু উত্তর দেয়</div>
+  <div class="fcopy">Made with love, only for Joya</div>
+</footer>
+
+<!-- MODAL -->
+<div id="gmodal">
+  <div class="minner">
+    <button class="mclose" onclick="closeG()">✕</button>
+    <div class="mtitle" id="mtitle"></div>
+    <div class="msub" id="msub"></div>
+    <div id="garea"></div>
+    <div class="gfeed" id="gfeed"></div>
+  </div>
+</div>
+
+<script>
+// ========== PUZZLE DATA ==========
+const PUZZLES = [
+  // 1-6 Scramble
+  {id:1,icon:'🌺',name:'প্রথম ফুল',type:'শব্দ জগাখিচুড়ি',cat:'scr',d:{word:'জয়া',hint:'তোমার নাম 😊'}},
+  {id:2,icon:'🌿',name:'সবুজ ভালোবাসা',type:'শব্দ জগাখিচুড়ি',cat:'scr',d:{word:'বাগান',hint:'ফুল ও গাছের জায়গা'}},
+  {id:3,icon:'🎵',name:'মনের সুর',type:'শব্দ জগাখিচুড়ি',cat:'scr',d:{word:'স্বপ্ন',hint:'ঘুমে এবং জেগেও দেখা যায়'}},
+  {id:4,icon:'🌙',name:'চাঁদের আলো',type:'শব্দ জগাখিচুড়ি',cat:'scr',d:{word:'চাঁদনি',hint:'চাঁদের আলো রাতে ছড়ায়'}},
+  {id:5,icon:'🦋',name:'রঙিন পাখনা',type:'শব্দ জগাখিচুড়ি',cat:'scr',d:{word:'প্রজাপতি',hint:'ফুলে ফুলে উড়ে বেড়ায়'}},
+  {id:6,icon:'💧',name:'বৃষ্টির ছন্দ',type:'শব্দ জগাখিচুড়ি',cat:'scr',d:{word:'বর্ষাকাল',hint:'বৃষ্টির ঋতু'}},
+  // 7-11 Riddle
+  {id:7,icon:'🧠',name:'হৃদয়ের ধাঁধা',type:'ধাঁধা',cat:'rdl',d:{q:'আমি যত দিই তত বাড়ি, না দিলে কমে যাই — আমি কী?',a:'ভালোবাসা',hints:['অনুভূতি','হৃদয়ের সাথে','দেওয়া-নেওয়া চলে']}},
+  {id:8,icon:'🌊',name:'নদীর কথা',type:'ধাঁধা',cat:'rdl',d:{q:'আমি সবসময় চলি, পথ বদলাই না। পাহাড় ছেড়ে সাগরে যাই — আমি কে?',a:'নদী',hints:['পানি','বাংলাদেশে অনেক','নৌকো চলে']}},
+  {id:9,icon:'🌅',name:'আলোর খোঁজ',type:'ধাঁধা',cat:'rdl',d:{q:'প্রতিদিন উঠি, প্রতিদিন ডুবি। আলো দিই সবাইকে, কেউ ধরতে পারে না — আমি কে?',a:'সূর্য',hints:['আকাশে','গরম','দিনের শুরু']}},
+  {id:10,icon:'📖',name:'জ্ঞানের ধাঁধা',type:'ধাঁধা',cat:'rdl',d:{q:'কথা বলি না কিন্তু হাজার গল্প বলি। হাত নেই তবু তোমায় ধরে রাখি — আমি কে?',a:'বই',hints:['পড়া যায়','লাইব্রেরিতে','কাগজের']}},
+  {id:11,icon:'🌸',name:'ফুলের রহস্য',type:'ধাঁধা',cat:'rdl',d:{q:'কাঁটা আছে তবু সবাই চায়, লাল রঙে মন মেতে যায় — আমি কী ফুল?',a:'গোলাপ',hints:['ভালোবাসার প্রতীক','পাঁপড়ি আছে','সুগন্ধ']}},
+  // 12-16 Match
+  {id:12,icon:'💑',name:'প্রেমের জুটি',type:'জুটি মেলানো',cat:'mtch',d:{pairs:[['চাঁদ','রাত'],['ফুল','সুবাস'],['পাখি','গান'],['নদী','স্রোত'],['বৃষ্টি','মাটি']]}},
+  {id:13,icon:'🎭',name:'আবেগের মিল',type:'জুটি মেলানো',cat:'mtch',d:{pairs:[['হাসি','সুখ'],['চোখের জল','কষ্ট'],['বুক ধড়ফড়','ভয়'],['লাল গাল','লজ্জা'],['উড়তে চাই','আনন্দ']]}},
+  {id:14,icon:'🌍',name:'দেশ চিনি',type:'জুটি মেলানো',cat:'mtch',d:{pairs:[['বাংলাদেশ','ঢাকা'],['জাপান','টোকিও'],['ফ্রান্স','প্যারিস'],['ইতালি','রোম'],['মিশর','কায়রো']]}},
+  {id:15,icon:'🎨',name:'রঙ মেলাই',type:'জুটি মেলানো',cat:'mtch',d:{pairs:[['লাল+নীল','বেগুনি'],['লাল+হলুদ','কমলা'],['নীল+হলুদ','সবুজ'],['সব রঙ','সাদা'],['আলো নেই','কালো']]}},
+  {id:16,icon:'🍃',name:'গাছ ও ফল',type:'জুটি মেলানো',cat:'mtch',d:{pairs:[['আমগাছ','আম'],['কাঁঠালগাছ','কাঁঠাল'],['বেলগাছ','বেল'],['জামগাছ','জাম'],['নারকেলগাছ','নারকেল']]}},
+  // 17-21 Fill blank
+  {id:17,icon:'✏️',name:'বাক্য পূরণ',type:'শূন্যস্থান',cat:'fill',d:{s:'তোমার ___ দেখলে মনটা একটু ভালো হয়ে যায়',a:'হাসি',opts:['হাসি','কান্না','রাগ','ভয়']}},
+  {id:18,icon:'💌',name:'প্রেমের কথা',type:'শূন্যস্থান',cat:'fill',d:{s:'তুমি আমার ___ মতো — ছাড়া থাকা যায় না',a:'শ্বাসের',opts:['শ্বাসের','পানির','ঘুমের','খাবারের']}},
+  {id:19,icon:'🌸',name:'বসন্তের লাইন',type:'শূন্যস্থান',cat:'fill',d:{s:'বসন্তে ___ ফোটে, ভালোবাসা মনে জাগে',a:'ফুল',opts:['ফুল','পাতা','বীজ','ডাল']}},
+  {id:20,icon:'⭐',name:'তারার গল্প',type:'শূন্যস্থান',cat:'fill',d:{s:'রাতের ___ যেন তোমার চোখের মতো উজ্জ্বল',a:'তারা',opts:['তারা','চাঁদ','মেঘ','আঁধার']}},
+  {id:21,icon:'🎶',name:'সুরের খেলা',type:'শূন্যস্থান',cat:'fill',d:{s:'তোমার নামটা আমার কানে সবচেয়ে সুন্দর ___',a:'সুর',opts:['সুর','শব্দ','আওয়াজ','গান']}},
+  // 22-24 Word Search
+  {id:22,icon:'🔍',name:'প্রেমের শব্দ',type:'শব্দ খোঁজা',cat:'ws',d:{words:['LOVE','JOYA','HEART','DREAM','SMILE'],sz:8}},
+  {id:23,icon:'🌺',name:'ফুলের নাম',type:'শব্দ খোঁজা',cat:'ws',d:{words:['ROSE','LILY','TULIP','LOTUS','DAISY'],sz:8}},
+  {id:24,icon:'🍃',name:'প্রকৃতির শব্দ',type:'শব্দ খোঁজা',cat:'ws',d:{words:['RIVER','CLOUD','EARTH','LIGHT','STORM'],sz:8}},
+  // 25-27 True/False
+  {id:25,icon:'✅',name:'সত্য না মিথ্যা',type:'সত্য/মিথ্যা',cat:'tf',d:{qs:[{q:'ভালোবাসা একটি অনুভূতি',a:true},{q:'গোলাপ নীল রঙের',a:false},{q:'চাঁদ রাতে দেখা যায়',a:true},{q:'বাংলাদেশের রাজধানী চট্টগ্রাম',a:false},{q:'পাখি উড়তে পারে',a:true}]}},
+  {id:26,icon:'🧮',name:'অংকের পরীক্ষা',type:'সত্য/মিথ্যা',cat:'tf',d:{qs:[{q:'২ + ৩ = ৫',a:true},{q:'১০ - ৪ = ৭',a:false},{q:'৬ × ৬ = ৩৬',a:true},{q:'২০ ÷ ৫ = ৫',a:false},{q:'৯ + ৯ = ১৮',a:true}]}},
+  // 28-30 Emoji + special riddle
+  {id:28,icon:'🎪',name:'ইমোজি পড়ো',type:'ইমোজি পাজল',cat:'emj',d:{e:'❤️+👀+🫵',a:'তোমাকে ভালোবাসি',hint:'প্রেমের একটি বাক্য'}},
+  {id:29,icon:'🌙',name:'রাতের কোড',type:'ইমোজি পাজল',cat:'emj',d:{e:'🌙+🌟+💫',a:'রাতের আকাশ',hint:'রাতে যা দেখা যায়'}},
+  {id:30,icon:'👑',name:'চূড়ান্ত ধাঁধা',type:'চূড়ান্ত ধাঁধা',cat:'rdl',d:{q:'কতটা ভালোবাসি জিজ্ঞেস করলে উত্তর দিতে পারি না — কারণ সেই পরিমাপ এখনো আবিষ্কার হয়নি। আমি কে?',a:'সাঈদ',hints:['একটি নাম','তোমাকে ভালোবাসে','এই সাইটটা বানিয়েছে']}},
+];
+
+// ========== STATE ==========
+let solved = new Set(JSON.parse(localStorage.getItem('jv2_solved')||'[]'));
+let curP = null, gs = {};
+
+function save(){localStorage.setItem('jv2_solved',JSON.stringify([...solved]));}
+function bn(n){return n.toString().replace(/[0-9]/g,d=>'০১২৩৪৫৬৭৮৯'[d]);}
+
+function upd(){
+  const c=solved.size, pct=(c/30)*100;
+  document.getElementById('pfill').style.width=pct+'%';
+  document.getElementById('ptxt').textContent=`${bn(c)}/৩০ হয়েছে`;
+  document.getElementById('sc').textContent=bn(c);
+  document.getElementById('lptxt').textContent=`অগ্রগতি: ${bn(c)}/৩০`;
+  if(c>=30) unlockT();
+}
+
+// ========== GRID ==========
+function renderG(){
+  const g=document.getElementById('pgrid');g.innerHTML='';
+  PUZZLES.forEach((p,i)=>{
+    const unl=i===0||solved.has(PUZZLES[i-1].id);
+    const isD=solved.has(p.id);
+    const d=document.createElement('div');
+    d.className=`pcard ${isD?'done':''} ${!unl&&!isD?'locked':''}`;
+    d.innerHTML=`<div class="pnum">ধাঁধা ${bn(p.id)}</div>
+      <span class="picon">${isD?'✅':p.icon}</span>
+      <div class="pname">${p.name}</div>
+      <div class="ptype">${p.type}</div>`;
+    if(!d.classList.contains('locked'))d.addEventListener('click',()=>openG(p));
+    g.appendChild(d);
+  });
+}
+
+// ========== MODAL ==========
+function openG(p){
+  curP=p;gs={};
+  document.getElementById('mtitle').textContent=p.name;
+  document.getElementById('msub').textContent=`ধাঁধা ${bn(p.id)} — ${p.type}`;
+  document.getElementById('gfeed').className='gfeed';
+  document.getElementById('gmodal').classList.add('on');
+  document.body.style.overflow='hidden';
+  buildG(p);
+}
+function closeG(){
+  document.getElementById('gmodal').classList.remove('on');
+  document.body.style.overflow='';
+}
+function fb(msg,t){const f=document.getElementById('gfeed');f.textContent=msg;f.className='gfeed '+t;}
+function markD(){
+  solved.add(curP.id);save();upd();renderG();pop();
+  setTimeout(()=>closeG(),2200);
+}
+
+// ========== BUILDERS ==========
+function buildG(p){
+  const a=document.getElementById('garea');a.innerHTML='';
+  switch(p.cat){
+    case'scr':bScr(p,a);break;
+    case'rdl':bRdl(p,a);break;
+    case'mtch':bMtch(p,a);break;
+    case'fill':bFill(p,a);break;
+    case'ws':bWS(p,a);break;
+    case'tf':bTF(p,a);break;
+    case'emj':bEmj(p,a);break;
+  }
+}
+
+// SCRAMBLE
+function bScr(p,a){
+  const w=p.d.word;
+  gs.ans=w;
+  const sc=shuf([...w]).join('');
+  a.innerHTML=`
+    <div class="scramble-display">${[...sc].map(l=>`<div class="sletter">${l}</div>`).join('')}</div>
+    <p style="font-family:'Kalam',cursive;font-size:.88rem;color:var(--faded);text-align:center;margin-bottom:1rem;">💡 ইঙ্গিত: ${p.d.hint}</p>
+    <input class="ginput" id="si" placeholder="শব্দটি লেখো..." autocomplete="off" maxlength="15">
+    <button class="gbtn" onclick="chkScr()">উত্তর দাও →</button>`;
+  document.getElementById('si').addEventListener('keydown',e=>{if(e.key==='Enter')chkScr();});
+}
+function chkScr(){
+  const v=document.getElementById('si').value.trim();
+  if(v===gs.ans){fb('🌿 চমৎকার! একদম সঠিক!','ok');markD();}
+  else fb('❌ ঠিক হয়নি। আবার চেষ্টা করো!','bad');
+}
+
+// RIDDLE
+function bRdl(p,a){
+  gs.hints=p.d.hints;gs.hi=0;
+  a.innerHTML=`
+    <div class="riddle-box">${p.d.q}</div>
+    <input class="ginput" id="ri" placeholder="উত্তর লেখো..." autocomplete="off">
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap;">
+      <button class="gbtn" onclick="chkRdl('${p.d.a}')">উত্তর দাও →</button>
+      <button class="gbtn gbtn-alt" onclick="shHint()">ইঙ্গিত 💡</button>
+    </div>`;
+  document.getElementById('ri').addEventListener('keydown',e=>{if(e.key==='Enter')chkRdl(p.d.a);});
+}
+function chkRdl(ans){
+  const v=document.getElementById('ri').value.trim().toLowerCase();
+  if(v===ans.toLowerCase()||v.includes(ans.toLowerCase())){fb('🌸 সঠিক! দারুণ!','ok');markD();}
+  else fb('❌ ঠিক হয়নি। ভাবো আরেকটু!','bad');
+}
+function shHint(){
+  const h=gs.hints;if(!h)return;
+  fb('💡 ইঙ্গিত: '+h[Math.min(gs.hi,h.length-1)],'tip');gs.hi++;
+}
+
+// MATCH
+function bMtch(p,a){
+  const pairs=[...p.d.pairs];
+  const L=pairs.map(x=>x[0]);
+  const R=shuf([...pairs.map(x=>x[1])]);
+  gs.map=Object.fromEntries(pairs);gs.sel=null;gs.matched=0;gs.tot=pairs.length;
+  let h='<div class="mgrid">';
+  L.forEach((l,i)=>{
+    h+=`<div class="mcard" data-side="L" data-v="${l}" onclick="selM(this)">${l}</div>`;
+    h+=`<div class="mcard" data-side="R" data-v="${R[i]}" onclick="selM(this)">${R[i]}</div>`;
+  });
+  h+='</div><p style="font-size:.78rem;color:var(--faded);margin-top:.7rem;">বাম থেকে একটি, ডান থেকে একটি বেছে নাও</p>';
+  a.innerHTML=h;
+}
+function selM(el){
+  if(el.classList.contains('hit')||el.classList.contains('miss'))return;
+  const side=el.dataset.side;
+  if(!gs.sel){
+    if(side!=='L')return;
+    gs.sel=el;el.classList.add('sel');
+  }else{
+    if(side!=='R'){gs.sel.classList.remove('sel');gs.sel=el;el.classList.add('sel');return;}
+    const lv=gs.sel.dataset.v,rv=el.dataset.v;
+    if(gs.map[lv]===rv){
+      gs.sel.classList.remove('sel');gs.sel.classList.add('hit');el.classList.add('hit');
+      gs.matched++;
+      if(gs.matched===gs.tot){fb('🌿 সব জুটি মিলে গেছে!','ok');markD();}
+    }else{
+      gs.sel.classList.remove('sel');gs.sel.classList.add('miss');el.classList.add('miss');
+      setTimeout(()=>{gs.sel&&gs.sel.classList.remove('miss');el.classList.remove('miss');},700);
+    }
+    gs.sel=null;
+  }
+}
+
+// FILL
+function bFill(p,a){
+  a.innerHTML=`
+    <div class="riddle-box">${p.d.s}</div>
+    <div class="fopts">${p.d.opts.map(o=>`<button class="fopt" onclick="chkFill(this,'${o}','${p.d.a}')">${o}</button>`).join('')}</div>`;
+}
+function chkFill(btn,v,ans){
+  document.querySelectorAll('.fopt').forEach(b=>b.onclick=null);
+  if(v===ans){btn.classList.add('win');fb('🌸 সঠিক!','ok');markD();}
+  else{btn.classList.add('lose');fb(`❌ ভুল! সঠিক: ${ans}`,'bad');}
+}
+
+// WORD SEARCH
+function bWS(p,a){
+  const words=p.d.words,sz=p.d.sz;
+  const grid=genWS(words,sz);
+  gs.found=new Set();gs.words=words;gs.grid=grid;gs.sz=sz;
+  let h=`<div class="wtags">${words.map(w=>`<span class="wtag" id="wt_${w}">${w}</span>`).join('')}</div>`;
+  h+=`<div class="wgrid" id="wg" style="grid-template-columns:repeat(${sz},32px)">`;
+  for(let r=0;r<sz;r++)for(let c=0;c<sz;c++)h+=`<div class="wcell" data-r="${r}" data-c="${c}" id="wc_${r}_${c}">${grid[r][c]}</div>`;
+  h+='</div><p style="font-size:.78rem;color:var(--faded);">ড্র্যাগ করে শব্দ সিলেক্ট করো</p>';
+  a.innerHTML=h;
+  let dn=false,sr,sc2;
+  const wg=document.getElementById('wg');
+  wg.addEventListener('mousedown',e=>{if(!e.target.dataset.r)return;dn=true;sr=+e.target.dataset.r;sc2=+e.target.dataset.c;clrSel();e.target.classList.add('sel');});
+  wg.addEventListener('mousemove',e=>{if(!dn||!e.target.dataset.r)return;clrSel();hlLine(sr,sc2,+e.target.dataset.r,+e.target.dataset.c);});
+  document.addEventListener('mouseup',()=>{if(!dn)return;dn=false;const sel=document.querySelectorAll('.wcell.sel');const ltrs=[...sel].map(c=>c.textContent).join('');chkWF(ltrs,[...sel]);});
+}
+function clrSel(){document.querySelectorAll('.wcell.sel').forEach(c=>c.classList.remove('sel'));}
+function hlLine(r1,c1,r2,c2){
+  const dr=Math.sign(r2-r1),dc=Math.sign(c2-c1);let r=r1,c=c1;
+  for(let i=0;i<10;i++){const el=document.getElementById(`wc_${r}_${c}`);if(el)el.classList.add('sel');if(r===r2&&c===c2)break;r+=dr;c+=dc;}
+}
+function chkWF(ltrs,cells){
+  const rev=ltrs.split('').reverse().join('');
+  const f=gs.words.find(w=>w===ltrs||w===rev);
+  if(f&&!gs.found.has(f)){
+    gs.found.add(f);cells.forEach(c=>{c.classList.remove('sel');c.classList.add('fnd');});
+    const t=document.getElementById(`wt_${f}`);if(t)t.classList.add('fnd');
+    if(gs.found.size===gs.words.length){fb('🌿 সব শব্দ পেয়ে গেছ!','ok');markD();}
+  }else clrSel();
+}
+function genWS(words,sz){
+  const g=Array.from({length:sz},()=>Array(sz).fill(''));
+  const dirs=[[0,1],[1,0],[1,1],[0,-1],[-1,0],[-1,-1],[1,-1],[-1,1]];
+  const alpha='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  words.forEach(w=>{
+    let ok=false;
+    for(let t=0;t<200&&!ok;t++){
+      const d=dirs[~~(Math.random()*dirs.length)];
+      const r=~~(Math.random()*sz),c=~~(Math.random()*sz);
+      let can=true;
+      for(let i=0;i<w.length;i++){const nr=r+d[0]*i,nc=c+d[1]*i;if(nr<0||nr>=sz||nc<0||nc>=sz||(g[nr][nc]!==''&&g[nr][nc]!==w[i])){can=false;break;}}
+      if(can){for(let i=0;i<w.length;i++)g[r+d[0]*i][c+d[1]*i]=w[i];ok=true;}
+    }
+  });
+  for(let r=0;r<sz;r++)for(let c=0;c<sz;c++)if(!g[r][c])g[r][c]=alpha[~~(Math.random()*26)];
+  return g;
+}
+
+// TRUE/FALSE
+function bTF(p,a){
+  gs.cur=0;gs.qs=p.d.qs;gs.cor=0;rndrTF(a);
+}
+function rndrTF(a){
+  const i=gs.cur;
+  if(!a)a=document.getElementById('garea');
+  if(i>=gs.qs.length){
+    const tot=gs.qs.length;
+    if(gs.cor>=Math.ceil(tot*.6)){fb(`🌸 ${bn(gs.cor)}/${bn(tot)} সঠিক! অসাধারণ!`,'ok');markD();}
+    else fb(`❌ মাত্র ${bn(gs.cor)}/${bn(tot)} সঠিক। আবার চেষ্টা করো!`,'bad');
+    return;
+  }
+  const q=gs.qs[i];
+  a.innerHTML=`
+    <p style="font-size:.78rem;color:var(--faded);margin-bottom:.7rem;font-family:'Kalam',cursive;">${bn(i+1)}/${bn(gs.qs.length)}</p>
+    <div class="tf-q">${q.q}</div>
+    <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.8rem;">
+      <button class="gbtn" onclick="ansTF(true)">✅ সত্য</button>
+      <button class="gbtn" style="background:var(--rust);" onclick="ansTF(false)">❌ মিথ্যা</button>
+    </div>`;
+}
+function ansTF(v){
+  const q=gs.qs[gs.cur];if(v===q.a)gs.cor++;gs.cur++;
+  const a=document.getElementById('garea');
+  if(gs.cur<gs.qs.length){
+    const fl=document.createElement('p');fl.textContent=v===q.a?'✅ সঠিক!':'❌ ভুল!';
+    fl.style.cssText=`color:${v===q.a?'var(--moss)':'var(--rust)'};font-size:.95rem;text-align:center;padding:.5rem;font-family:'Kalam',cursive;`;
+    a.innerHTML='';a.appendChild(fl);setTimeout(()=>rndrTF(a),700);
+  }else rndrTF(a);
+}
+
+// EMOJI
+function bEmj(p,a){
+  a.innerHTML=`
+    <div class="emoji-q">${p.d.e}</div>
+    <p style="font-family:'Kalam',cursive;font-size:.85rem;color:var(--faded);margin-bottom:.8rem;">💡 ইঙ্গিত: ${p.d.hint}</p>
+    <input class="ginput" id="ei" placeholder="বাংলায় লেখো..." autocomplete="off">
+    <button class="gbtn" onclick="chkEmj('${p.d.a}')">উত্তর দাও →</button>`;
+  document.getElementById('ei').addEventListener('keydown',e=>{if(e.key==='Enter')chkEmj(p.d.a);});
+}
+function chkEmj(ans){
+  const v=document.getElementById('ei').value.trim();
+  const ok=v===ans||v.toLowerCase().includes(ans.split(' ')[0].toLowerCase())||ans.toLowerCase().includes(v.toLowerCase().split(' ')[0]);
+  if(ok){fb('🌿 একদম সঠিক!','ok');markD();}
+  else fb(`❌ ঠিক হয়নি। সঠিক: ${ans}`,'bad');
+}
+
+// ========== THESIS ==========
+function unlockT(){
+  document.getElementById('tlocked').style.display='none';
+  document.getElementById('tcontent').style.display='block';
+  document.getElementById('tcontent').querySelector('.rev').classList.add('vis');
+  bigPop();
+}
+
+// ========== CONFETTI ==========
+const COLS=['#c8973a','#e8a830','#c2622a','#4a7c59','#2d5a3d','#e8b4a0'];
+function pop(){
+  for(let i=0;i<28;i++){
+    const d=document.createElement('div');d.className='cpiece';
+    d.style.cssText=`left:${25+Math.random()*50}%;top:0;background:${COLS[~~(Math.random()*COLS.length)]};
+    border-radius:${Math.random()>.5?'50%':'2px'};
+    animation-duration:${2+Math.random()*1.5}s;animation-delay:${Math.random()*.4}s;`;
+    document.body.appendChild(d);setTimeout(()=>d.remove(),4000);
+  }
+}
+function bigPop(){
+  for(let i=0;i<80;i++){
+    const d=document.createElement('div');d.className='cpiece';
+    d.style.cssText=`left:${Math.random()*100}%;top:0;background:${COLS[~~(Math.random()*COLS.length)]};
+    width:${6+Math.random()*7}px;height:${6+Math.random()*7}px;
+    animation-duration:${3+Math.random()*2}s;animation-delay:${Math.random()*1.2}s;`;
+    document.body.appendChild(d);setTimeout(()=>d.remove(),6000);
+  }
+}
+
+// ========== CURSOR ==========
+const cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
+let mx=0,my=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur2.style.left=mx+'px';cur2.style.top=my+'px';
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+});
+document.querySelectorAll('a,button,.pcard,.mcard,.fopt,.wgrid').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cur.classList.add('big'));
+  el.addEventListener('mouseleave',()=>cur.classList.remove('big'));
+});
+
+// ========== BOTANICALS ==========
+const LEAVES=['🍃','🌿','🍀','🌸','🌼','🌺','✿','❀'];
+setInterval(()=>{
+  const l=document.createElement('div');l.className='leaf';
+  l.textContent=LEAVES[~~(Math.random()*LEAVES.length)];
+  l.style.cssText=`left:${Math.random()*100}%;animation-duration:${12+Math.random()*15}s;animation-delay:${Math.random()*2}s;font-size:${12+Math.random()*12}px;`;
+  document.getElementById('botanicals').appendChild(l);
+  setTimeout(()=>l.remove(),30000);
+},2000);
+
+// ========== SCROLL ==========
+window.addEventListener('scroll',()=>{
+  const s=document.documentElement.scrollTop,h=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById('spbar').style.width=(s/h*100)+'%';
+  document.querySelectorAll('.rev').forEach(el=>{if(el.getBoundingClientRect().top<window.innerHeight*.9)el.classList.add('vis');});
+});
+
+function shuf(a){for(let i=a.length-1;i>0;i--){const j=~~(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+// ========== INIT ==========
+renderG();upd();
+document.getElementById('thesis').style.display='block';
+setTimeout(()=>document.querySelectorAll('.rev').forEach(el=>{
+  if(el.getBoundingClientRect().top<window.innerHeight)el.classList.add('vis');
+}),400);
+</script>
+</body>
+</html>
